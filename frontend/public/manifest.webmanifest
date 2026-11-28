@@ -1,0 +1,26 @@
+{
+  "name": "Samajhai — Personal AI Learning Coach",
+  "short_name": "samajhai.",
+  "description": "Don't Just Learn. Understand. Your Personal AI Learning Coach.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F8FC",
+  "theme_color": "#6857F5",
+  "icons": [
+    {
+      "src": "/brand/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/logos/icon-only/samajhai-icon-light.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

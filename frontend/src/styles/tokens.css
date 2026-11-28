@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Samajhai Design System Tokens
+   Layer 1: Primitives -> Layer 2: Semantic -> Layer 3: Component Variables
+   ========================================================================== */
+
+:root {
+  /* Layer 1: Brand Primitives */
+  --samajhai-midnight-ink: #111827;
+  --samajhai-indigo: #6857f5;
+  --samajhai-indigo-deep: #5443e3;
+  --samajhai-violet: #927bff;
+  --samajhai-teal: #27c6b4;
+  --samajhai-teal-accessible: #0f766e;
+  --samajhai-cloud: #f7f8fc;
+  --samajhai-mist: #e7e9f2;
+  --samajhai-slate: #64748b;
+
+  /* Typography */
+  --font-heading: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-urdu: 'Noto Nastaliq Urdu', 'Inter', serif;
+
+  /* Spacing & Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.375rem;
+
+  /* Layer 2: Semantic Tokens — Light Mode (Default) */
+  --bg-canvas: var(--samajhai-cloud);
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #eef0f8;
+  --bg-elevated: #ffffff;
+  --border-subtle: var(--samajhai-mist);
+  --border-strong: #cfd4e4;
+
+  --text-primary: var(--samajhai-midnight-ink);
+  --text-secondary: #334155;
+  --text-muted: var(--samajhai-slate);
+  --text-on-brand: #ffffff;
+
+  --brand-primary: var(--samajhai-indigo);
+  --brand-primary-hover: var(--samajhai-indigo-deep);
+  --brand-primary-soft: rgba(104, 87, 245, 0.1);
+  --brand-secondary: var(--samajhai-violet);
+  --brand-secondary-soft: rgba(146, 123, 255, 0.14);
+  --brand-accent: var(--samajhai-teal);
+  --brand-accent-text: var(--samajhai-teal-accessible);
+  --brand-accent-soft: rgba(39, 198, 180, 0.13);
+
+  /* Mastery Status Semantic Tokens */
+  --status-strong-bg: rgba(15, 118, 110, 0.1);
+  --status-strong-text: #0f766e;
+  --status-strong-border: rgba(39, 198, 180, 0.38);
+
+  --status-developing-bg: rgba(104, 87, 245, 0.1);
+  --status-developing-text: #5443e3;
+  --status-developing-border: rgba(104, 87, 245, 0.3);
+
+  --status-attention-bg: rgba(217, 119, 6, 0.11);
+  --status-attention-text: #b45309;
+  --status-attention-border: rgba(217, 119, 6, 0.32);
+
+  --status-neutral-bg: rgba(100, 116, 139, 0.1);
+  --status-neutral-text: #475569;
+  --status-neutral-border: rgba(100, 116, 139, 0.25);
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05), 0 1px 3px rgba(17, 24, 39, 0.04);
+  --shadow-md: 0 8px 24px -6px rgba(17, 24, 39, 0.08), 0 2px 6px rgba(17, 24, 39, 0.04);
+  --shadow-lg: 0 20px 44px -12px rgba(17, 24, 39, 0.12), 0 4px 12px rgba(104, 87, 245, 0.06);
+}
+
+[data-theme='dark'],
+.dark {
+  --bg-canvas: #0b0f19;
+  --bg-surface: var(--samajhai-midnight-ink);
+  --bg-surface-subtle: #182235;
+  --bg-elevated: #161f30;
+  --border-subtle: #243047;
+  --border-strong: #364663;
+
+  --text-primary: var(--samajhai-cloud);
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-on-brand: #ffffff;
+
+  --brand-primary: #7869fa;
+  --brand-primary-hover: var(--samajhai-violet);
+  --brand-primary-soft: rgba(120, 105, 250, 0.18);
+  --brand-secondary: var(--samajhai-violet);
+  --brand-secondary-soft: rgba(146, 123, 255, 0.18);
+  --brand-accent: var(--samajhai-teal);
+  --brand-accent-text: #38dbc8;
+  --brand-accent-soft: rgba(39, 198, 180, 0.15);
+
+  --status-strong-bg: rgba(39, 198, 180, 0.14);
+  --status-strong-text: #4be3d1;
+  --status-strong-border: rgba(39, 198, 180, 0.35);
+
+  --status-developing-bg: rgba(146, 123, 255, 0.16);
+  --status-developing-text: #b7a8ff;
+  --status-developing-border: rgba(146, 123, 255, 0.35);
+
+  --status-attention-bg: rgba(245, 158, 11, 0.14);
+  --status-attention-text: #fbbf24;
+  --status-attention-border: rgba(245, 158, 11, 0.34);
+
+  --status-neutral-bg: rgba(148, 163, 184, 0.14);
+  --status-neutral-text: #cbd5e1;
+  --status-neutral-border: rgba(148, 163, 184, 0.25);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 24px 54px -12px rgba(0, 0, 0, 0.6);
+}

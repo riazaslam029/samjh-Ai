@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Samajhai — Don't Just Learn. Understand.</title>
+    <meta
+      name="description"
+      content="Meet your personal AI learning coach. Discover what you know, identify your knowledge gaps, and follow a learning path designed around you."
+    />
+    <meta name="theme-color" content="#6857F5" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/icons/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('samajhai-theme');
+          var theme = stored === 'dark' || stored === 'light' ? stored : 'light';
+          if (stored === 'system') {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.setAttribute('data-theme', theme);
+          if (theme === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
