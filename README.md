@@ -7,13 +7,19 @@
 
 ---
 
-## Product Overview & Problem Statement
+## Product Overview, Problem & Honest Observation
 
-University students frequently study large volumes of lecture slides and textbooks without knowing which concepts they genuinely understand versus where hidden prerequisite gaps exist. Generic AI chatbots answer questions without measuring actual comprehension or adapting a study plan to performance data.
+Across university cohorts (including CS, engineering, and quantitative courses), three recurring failure modes appear right before midterms and finals:
 
-**Samajhai** solves this through a continuous, evidence-based adaptive learning loop:
+1. **Illusion of Competence:** Students re-read familiar lecture slides or highlight PDFs for hours, feeling productive while an undetected prerequisite gap two chapters earlier silently breaks later problem-solving.
+2. **Passive AI Chatbots:** Existing tools (ChatGPT, generic PDF summarizers) hand out fluent answers without checking whether the student actually understands the concept, nor do they track topic-level accuracy across attempts.
+3. **Bilingual Intuition Friction:** Many students study dense technical terminology in English while forming their deepest conceptual mental models in Urdu—yet existing study platforms treat technical comprehension as English-only.
+
+**Samajhai** replaces passive workarounds with an evidence-based adaptive learning loop:
 
 `UPLOAD → EXTRACT → MAP TOPICS → DIAGNOSE → DETECT GAPS → PERSONALIZE → PRACTICE → RETEST → IMPROVE`
+
+Unlike generic chatbots, Samajhai **never invents student mastery scores**—AI generates structured content, while a separate deterministic engine scores real attempts and enforces a minimum evidence threshold (`>= 2` assessed questions) before labeling mastery.
 
 ## Target Audience
 
@@ -154,4 +160,4 @@ Samajhai is configured via [`vercel.json`](vercel.json) using **Vercel Services*
 
 - **Scanned PDFs without OCR:** PyMuPDF requires selectable embedded text; image-only scanned PDFs return a clear validation message explaining why extraction could not proceed. Adding optional OCR preprocessing (Tesseract / Gemini multimodal PDF pages) is a clean next step.
 - **Long-Term Retention Scheduling:** Current mastery scores reflect assessment accuracy and recency; adding SM-2 spaced repetition decay intervals is planned next.
-- **PostgreSQL Live Migration Verification:** Verified locally against SQLite + Alembic; run `alembic upgrade head` against your target Supabase/PostgreSQL instance before production launch.
+- **PostgreSQL Live Verification:** Live-verified against Neon PostgreSQL on Vercel ([`/health`](https://samjh-ai-one.vercel.app/health) reports `"persistence": "postgres"`) and locally via SQLite + Alembic migrations.
