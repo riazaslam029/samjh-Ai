@@ -45,8 +45,23 @@ class Settings(BaseSettings):
     UPLOAD_DIR: str = "/tmp/samajhai_uploads" if IS_VERCEL else "./uploads"
 
     @property
+    def database_env_source(self) -> tuple[str, str]:
+        if self.DATABASE_URL.strip():
+            return "DATABASE_URL", self.DATABASE_URL.strip()
+        if self.POSTGRES_URL.strip():
+            return "POSTGRES_URL", self.POSTGRES_URL.strip()
+        for key in ("POSTGRES_URL_NON_POOLING", "NEON_DATABASE_URL", "STORAGE_DATABASE_URL", "STORAGE_POSTGRES_URL"):
+            val = (os.environ.get(key) or "").strip()
+            if val:
+                return key, val
+        for key, val in os.environ.items():
+            if (key.endswith("_DATABASE_URL") or key.endswith("_POSTGRES_URL")) and (val or "").strip().startswith("postgres"):
+                return key, val.strip()
+        return "none_fallback_sqlite", ""
+
+    @property
     def effective_database_url(self) -> str:
-        raw = self.DATABASE_URL or self.POSTGRES_URL
+        _, raw = self.database_env_source
         return _normalize_db_url(raw)
 
     @property
