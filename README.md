@@ -1,7 +1,9 @@
 # Samajhai — Don't Just Learn. Understand.
 
 **Product Description:** *Your Personal AI Learning Coach.*  
-**Architecture:** Full-Stack Adaptive Learning Platform (`frontend/` React + TypeScript + Vite + Tailwind CSS + Framer Motion + Recharts; `backend/` FastAPI + SQLAlchemy + Alembic + PyMuPDF + Google Gemini SDK).
+**Hackathon Theme:** `03 — Education & Future of Learning` (GDG on Campus COMSATS Lahore — Problem to Product)  
+**Live App:** [https://samjh-ai-one.vercel.app/](https://samjh-ai-one.vercel.app/)  
+**Architecture:** Full-Stack Adaptive Learning Platform (`frontend/` React + TypeScript + Vite + Tailwind CSS + Framer Motion + Recharts; `backend/` FastAPI + SQLAlchemy + Alembic + PyMuPDF + Google Gemini SDK; `database` Neon PostgreSQL).
 
 ---
 
@@ -50,7 +52,6 @@ samajhAi/
 │   │   ├── services/api.ts       # Typed REST client
 │   │   ├── styles/tokens.css     # Primitive -> Semantic CSS tokens (light + dark)
 │   │   └── types/api.ts
-│   ├── vercel.json
 │   └── package.json
 ├── backend/
 │   ├── alembic/                  # Database migrations
@@ -67,7 +68,7 @@ samajhAi/
 │   └── tests/test_samajhai_api.py
 ├── docs/BRAND_GUIDELINES.md
 ├── .env.example
-└── render.yaml
+└── vercel.json                   # Single-project Vercel Services (frontend + backend)
 ```
 
 ## Database Design Overview
@@ -110,11 +111,14 @@ Open `http://localhost:5173`.
 
 ---
 
-## Demo Instructions
+## Demo Instructions (Live & Local)
 
-1. Navigate to `http://localhost:5173` and click **Try Interactive Demo** (or go to `/auth` and click **Enter Labeled Demo Student Account**).
-2. The demo account (`demo@samajhai.edu`) provisions a clearly labeled **Sample Course (`MATH-204`)** with a real generated 3-page PDF, extracted topics, an initial diagnostic attempt (`50%`), identified knowledge gaps (`Eigenvalues & Characteristic Equations`), and an adaptive roadmap.
-3. You can also register your own account, create a custom course, and upload any real unencrypted `.pdf` document to test the full pipeline end-to-end.
+1. Open [https://samjh-ai-one.vercel.app/](https://samjh-ai-one.vercel.app/) (or `http://localhost:5173` locally) and click **Try Interactive Demo** (or go to `/auth` and click **Enter Labeled Demo Student Account**).
+2. **Test Login Credentials** (if signing in manually):
+   - **Email:** `demo@samajhai.edu`
+   - **Password:** `SamajhaiDemo2026!`
+3. The demo account provisions a clearly labeled **Sample Course (`MATH-204`)** with a real generated 3-page PDF, extracted topics, an initial diagnostic attempt (`50%`), identified knowledge gaps (`Eigenvalues & Characteristic Equations`), and an adaptive roadmap.
+4. You can also register your own account, create a custom course, and upload any real unencrypted `.pdf` document to test the full pipeline end-to-end.
 
 ---
 
