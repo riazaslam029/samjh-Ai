@@ -1,5 +1,6 @@
 from functools import lru_cache
 import logging
+import os
 from pathlib import Path
 import secrets
 from typing import List
@@ -7,6 +8,18 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 logger = logging.getLogger("samajhai.config")
 ROOT_ENV_PATH = Path(__file__).resolve().parents[3] / ".env"
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+
+
+def _normalize_db_url(raw: str) -> str:
+    url = (raw or "").strip()
+    if not url:
+        return "sqlite:////tmp/samajhai_dev.db" if IS_VERCEL else "sqlite:///./samajhai_dev.db"
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg://" + url[len("postgres://") :]
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + url[len("postgresql://") :]
+    return url
 
 
 class Settings(BaseSettings):
@@ -22,17 +35,36 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
 
-    DATABASE_URL: str = "sqlite:///./samajhai_dev.db"
+    DATABASE_URL: str = ""
+    POSTGRES_URL: str = ""
 
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-2.5-flash"
 
-    MAX_UPLOAD_SIZE_MB: int = 25
-    UPLOAD_DIR: str = "./uploads"
+    MAX_UPLOAD_SIZE_MB: int = 4 if IS_VERCEL else 25
+    UPLOAD_DIR: str = "/tmp/samajhai_uploads" if IS_VERCEL else "./uploads"
+
+    @property
+    def effective_database_url(self) -> str:
+        raw = self.DATABASE_URL or self.POSTGRES_URL
+        return _normalize_db_url(raw)
+
+    @property
+    def effective_upload_dir(self) -> str:
+        if IS_VERCEL and self.UPLOAD_DIR.startswith("./"):
+            return "/tmp/samajhai_uploads"
+        return self.UPLOAD_DIR
 
     @property
     def cors_origins_list(self) -> List[str]:
-        return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+        origins = [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+        vercel_url = os.environ.get("VERCEL_URL")
+        if vercel_url:
+            origins.append(f"https://{vercel_url}")
+        vercel_prod = os.environ.get("VERCEL_PROJECT_PRODUCTION_URL")
+        if vercel_prod:
+            origins.append(f"https://{vercel_prod}")
+        return list(dict.fromkeys(origins))
 
     @property
     def effective_secret_key(self) -> str:

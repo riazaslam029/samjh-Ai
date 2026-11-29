@@ -135,10 +135,16 @@ npm run build
 
 ---
 
-## Deployment Configuration
+## Deployment Configuration (All-on-Vercel)
 
-- **Frontend (Vercel):** Set root directory to `frontend/`, build command `npm run build`, output `dist/`, and environment variable `VITE_API_BASE_URL` pointing to your deployed backend `/api`. Routing rewrites are configured in `frontend/vercel.json`.
-- **Backend (Render + Supabase PostgreSQL):** Configured via `render.yaml` (`alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT`). Set `DATABASE_URL`, `SECRET_KEY`, `GEMINI_API_KEY`, and `CORS_ORIGINS`.
+Samajhai is configured via [`vercel.json`](vercel.json) using **Vercel Services** (in Beta on all plans) to deploy **both** the React/Vite frontend (`frontend/`) and the Python FastAPI backend (`backend/`) in a **single Vercel project**—no Render server required:
+
+1. Import [`https://github.com/riazaslam029/samjh-Ai`](https://github.com/riazaslam029/samjh-Ai) into Vercel with **Root Directory** left at the repo root (`.`), so Vercel reads `vercel.json`.
+2. **Environment Variables on Vercel**:
+   - **No `VITE_API_BASE_URL` needed**: production builds automatically call `/api`, routed internally by `vercel.json` to the Python `backend` service.
+   - **No `GEMINI_API_KEY` needed**: when omitted, the backend runs transparently in `deterministic_local` mode using PyMuPDF + local heuristics.
+   - **Recommended for persistent user data**: Attach **Neon Postgres** or **Supabase Postgres** from the Vercel Marketplace (sets `POSTGRES_URL` / `DATABASE_URL`, automatically normalized to `postgresql+psycopg://`) and set `SECRET_KEY` + `APP_ENV=production`. Without a Postgres database, Vercel Functions fall back to ephemeral `/tmp/samajhai_dev.db` SQLite storage across cold starts.
+   - **Upload Note**: Vercel Functions enforce a 4.5 MB request payload ceiling (`MAX_UPLOAD_SIZE_MB` adjusts to 4 MB on Vercel).
 
 ## Known Limitations & Next Improvements
 

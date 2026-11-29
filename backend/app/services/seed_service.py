@@ -95,7 +95,7 @@ def provision_sample_course_for_user(db: Session, user: User) -> Course:
     db.add(course)
     db.flush()
 
-    upload_dir = Path(settings.UPLOAD_DIR)
+    upload_dir = Path(settings.effective_upload_dir)
     safe_name = f"sample_{uuid.uuid4().hex[:12]}.pdf"
     pdf_path = upload_dir / safe_name
     create_sample_pdf_file(pdf_path)

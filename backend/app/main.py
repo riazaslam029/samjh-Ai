@@ -61,6 +61,7 @@ def health_check():
     return {
         "status": "ok" if db_ok else "degraded",
         "database": "connected" if db_ok else "unreachable",
+        "persistence": "sqlite" if settings.effective_database_url.startswith("sqlite") else "postgres",
         "ai_provider": "gemini" if settings.ai_provider_configured else "deterministic_local",
         "gemini_configured": settings.ai_provider_configured,
     }

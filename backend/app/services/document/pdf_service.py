@@ -32,7 +32,7 @@ def validate_and_save_pdf(filename: str, content: bytes) -> Tuple[str, str, int]
     if not content[:5].startswith(b"%PDF-"):
         raise DocumentValidationError("Invalid PDF signature. File is not a valid PDF document.")
 
-    upload_dir = Path(settings.UPLOAD_DIR)
+    upload_dir = Path(settings.effective_upload_dir)
     upload_dir.mkdir(parents=True, exist_ok=True)
     safe_name = f"{uuid.uuid4().hex}.pdf"
     dest_path = upload_dir / safe_name
