@@ -92,7 +92,8 @@ export function DashboardPage() {
   return (
     <PageTransition className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+        <div className="margin-line">
+          <p className="eyebrow-s">Learning Intelligence Overview</p>
           <h1 className="font-heading text-2xl font-extrabold tracking-tight sm:text-3xl">
             Welcome back, {user?.full_name.split(' ')[0]}
           </h1>
@@ -101,16 +102,10 @@ export function DashboardPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
-          <Link
-            to="/app/uploads"
-            className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]"
-          >
+          <Link to="/app/uploads" className="saas-btn">
             Upload Material
           </Link>
-          <Link
-            to="/app/courses"
-            className="inline-flex items-center gap-2 rounded-xl bg-[var(--brand-primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--brand-primary-hover)]"
-          >
+          <Link to="/app/courses" className="saas-btn primary">
             Manage Courses
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -124,9 +119,9 @@ export function DashboardPage() {
       )}
 
       {isBrandNew ? (
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 shadow-[var(--shadow-sm)]">
+        <div className="panel-card-ink p-8">
           <div className="max-w-2xl space-y-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--brand-primary)]">
+            <span className="editorial-badge bg-[var(--brand-primary-soft)] text-[var(--brand-primary)]">
               <Sparkles className="h-3.5 w-3.5" />
               First-Run Onboarding
             </span>
@@ -139,10 +134,7 @@ export function DashboardPage() {
               and diagnostic baseline to explore right away.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                to="/app/courses"
-                className="inline-flex items-center gap-2 rounded-xl bg-[var(--brand-primary)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--brand-primary-hover)]"
-              >
+              <Link to="/app/courses" className="saas-btn primary !px-5 !py-2.5">
                 Create Your First Course
                 <ArrowRight className="h-4 w-4" />
               </Link>
@@ -150,7 +142,7 @@ export function DashboardPage() {
                 type="button"
                 onClick={handleLoadSample}
                 disabled={sampleLoading}
-                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)] cursor-pointer disabled:opacity-60"
+                className="saas-btn !px-5 !py-2.5"
               >
                 <Compass className="h-4 w-4 text-[var(--brand-accent)]" />
                 {sampleLoading ? 'Loading Sample Course...' : 'Load Sample Course & PDF'}
@@ -160,60 +152,64 @@ export function DashboardPage() {
         </div>
       ) : (
         <>
-          {/* Single-Surface Hairline KPI Bar */}
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-sm)] overflow-hidden">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)]">
-              {[
-                {
-                  label: 'Active Courses',
-                  value: String(overview?.total_courses ?? 0),
-                  sub: `${overview?.total_topics ?? 0} mapped topics`,
-                  icon: BookOpen,
-                },
-                {
-                  label: 'Uploaded Materials',
-                  value: String(overview?.total_documents ?? 0),
-                  sub: 'Page-indexed PDFs',
-                  icon: FileText,
-                },
-                {
-                  label: 'Verified Assessments',
-                  value: String(overview?.total_attempts ?? 0),
-                  sub: 'Saved attempt records',
-                  icon: ClipboardCheck,
-                },
-                {
-                  label: 'Measured Mastery',
-                  value:
-                    overview?.overall_mastery !== null && overview?.overall_mastery !== undefined
-                      ? `${overview.overall_mastery}%`
-                      : 'Not enough data',
-                  sub: `${overview?.mastery_distribution.strong ?? 0} strong · ${overview?.mastery_distribution.needs_attention ?? 0} gaps`,
-                  icon: TrendingUp,
-                },
-              ].map((stat) => {
-                const Icon = stat.icon;
-                return (
-                  <div key={stat.label} className="p-5 sm:p-6">
-                    <div className="flex items-center justify-between text-[var(--text-muted)]">
-                      <span className="text-xs font-semibold">{stat.label}</span>
-                      <Icon className="h-4 w-4 text-[var(--brand-primary)]" />
-                    </div>
-                    <p className="mt-2 font-heading text-2xl font-extrabold tabular-nums text-[var(--text-primary)]">
-                      {stat.value}
-                    </p>
-                    <p className="mt-1 text-xs text-[var(--text-muted)]">{stat.sub}</p>
+          {/* SehatStock Top-Accent KPI Cards */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                label: 'Active Courses',
+                value: String(overview?.total_courses ?? 0),
+                sub: `${overview?.total_topics ?? 0} mapped topics`,
+                icon: BookOpen,
+                tone: 'k-indigo',
+              },
+              {
+                label: 'Uploaded Materials',
+                value: String(overview?.total_documents ?? 0),
+                sub: 'Page-indexed PDFs',
+                icon: FileText,
+                tone: 'k-teal',
+              },
+              {
+                label: 'Verified Assessments',
+                value: String(overview?.total_attempts ?? 0),
+                sub: 'Saved attempt records',
+                icon: ClipboardCheck,
+                tone: 'k-violet',
+              },
+              {
+                label: 'Measured Mastery',
+                value:
+                  overview?.overall_mastery !== null && overview?.overall_mastery !== undefined
+                    ? `${overview.overall_mastery}%`
+                    : 'Not enough data',
+                sub: `${overview?.mastery_distribution.strong ?? 0} strong · ${overview?.mastery_distribution.needs_attention ?? 0} gaps`,
+                icon: TrendingUp,
+                tone: 'k-amber',
+              },
+            ].map((stat) => {
+              const Icon = stat.icon;
+              return (
+                <div key={stat.label} className={`kpi-card ${stat.tone}`}>
+                  <div className="flex items-center justify-between text-[var(--text-muted)]">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider">
+                      {stat.label}
+                    </span>
+                    <Icon className="h-4 w-4 text-[var(--brand-primary)]" />
                   </div>
-                );
-              })}
-            </div>
+                  <p className="mt-2 font-heading text-2xl font-extrabold tabular-nums text-[var(--text-primary)]">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">{stat.sub}</p>
+                </div>
+              );
+            })}
           </div>
 
           {/* Recommended Next + Progress Chart */}
           <div className="grid gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-sm)] flex flex-col justify-between">
+            <div className="lg:col-span-5 panel-card p-6 flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--brand-accent-text)]">
+                <div className="editorial-badge bg-[var(--brand-accent-soft)] text-[var(--brand-accent-text)]">
                   <Sparkles className="h-3.5 w-3.5" />
                   Recommended Next Step
                 </div>
@@ -231,30 +227,24 @@ export function DashboardPage() {
                     onClick={() =>
                       navigate(`/app/practice?topicId=${overview.recommended_next.topic_id}`)
                     }
-                    className="inline-flex items-center gap-2 rounded-xl bg-[var(--brand-primary)] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[var(--brand-primary-hover)] cursor-pointer"
+                    className="saas-btn primary"
                   >
                     Start Targeted Practice
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 ) : (
-                  <Link
-                    to="/app/assessments"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[var(--brand-primary)] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[var(--brand-primary-hover)]"
-                  >
+                  <Link to="/app/assessments" className="saas-btn primary">
                     Take Diagnostic
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 )}
-                <Link
-                  to="/app/learning-path"
-                  className="inline-flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]"
-                >
+                <Link to="/app/learning-path" className="saas-btn">
                   View Full Roadmap
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-sm)]">
+            <div className="lg:col-span-7 panel-card p-6">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h2 className="font-heading text-lg font-bold">Assessment Score Trajectory</h2>
@@ -316,7 +306,7 @@ export function DashboardPage() {
 
           {/* Weakest Concepts + Active Courses */}
           <div className="grid gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-sm)] space-y-4">
+            <div className="lg:col-span-6 panel-card p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="font-heading text-lg font-bold">Priority Knowledge Gaps</h2>
                 <Link to="/app/mastery" className="text-xs font-semibold text-[var(--brand-primary)]">
@@ -358,7 +348,7 @@ export function DashboardPage() {
               )}
             </div>
 
-            <div className="lg:col-span-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-sm)] space-y-4">
+            <div className="lg:col-span-6 panel-card p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="font-heading text-lg font-bold">Your Courses</h2>
                 <Link to="/app/courses" className="text-xs font-semibold text-[var(--brand-primary)]">
