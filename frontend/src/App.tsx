@@ -22,8 +22,11 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated, loading } = useAuth();
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[var(--bg-canvas)] text-sm text-[var(--text-muted)]">
-        Loading Samajhai workspace...
+      <div className="min-h-screen grid-paper flex items-center justify-center text-sm font-medium text-[var(--text-muted)]">
+        <div className="panel-card-ink px-6 py-4 flex items-center gap-3">
+          <span className="saas-shift-dot" />
+          <span>Loading Samajhai workspace...</span>
+        </div>
       </div>
     );
   }
@@ -35,17 +38,17 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
 function NotFoundPage() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--bg-canvas)] px-4 text-center space-y-4">
-      <h1 className="font-heading text-4xl font-extrabold">404 — Page not found</h1>
-      <p className="text-sm text-[var(--text-secondary)]">
-        The learning path you requested does not exist.
-      </p>
-      <Link
-        to="/"
-        className="rounded-xl bg-[var(--brand-primary)] px-5 py-2.5 text-sm font-semibold text-white"
-      >
-        Return to Samajhai
-      </Link>
+    <div className="min-h-screen grid-paper flex flex-col items-center justify-center px-4 text-center">
+      <div className="panel-card-ink max-w-md p-8 space-y-4">
+        <p className="eyebrow-s">Route Not Found</p>
+        <h1 className="font-heading text-4xl font-extrabold">404 — Page not found</h1>
+        <p className="text-sm text-[var(--text-secondary)]">
+          The learning path you requested does not exist.
+        </p>
+        <Link to="/" className="hero-cta-primary inline-flex">
+          Return to Samajhai
+        </Link>
+      </div>
     </div>
   );
 }
