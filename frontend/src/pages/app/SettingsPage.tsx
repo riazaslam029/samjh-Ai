@@ -52,7 +52,8 @@ export function SettingsPage() {
 
   return (
     <PageTransition className="max-w-3xl space-y-6">
-      <div>
+      <div className="margin-line">
+        <p className="eyebrow-s">Coach &amp; Account Preferences</p>
         <h1 className="font-heading text-2xl font-extrabold sm:text-3xl">Settings</h1>
         <p className="mt-1 text-sm text-[var(--text-secondary)]">
           Customize your Samajhai coaching style, bilingual Urdu support, appearance, and accessibility preferences.
@@ -61,7 +62,7 @@ export function SettingsPage() {
 
       <form
         onSubmit={handleSave}
-        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-sm)] space-y-5"
+        className="panel-card-ink p-6 space-y-5"
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
