@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   BarChart3,
   BookOpen,
@@ -47,6 +47,7 @@ const NAV_ITEMS: {
 export function AppShell() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -84,11 +85,7 @@ export function AppShell() {
   };
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center ${collapsed ? 'justify-center px-2.5' : 'justify-between px-3.5'} gap-2.5 rounded-xl py-2.5 text-sm font-medium transition-all ${
-      isActive
-        ? 'bg-[var(--brand-primary-soft)] text-[var(--brand-primary)] font-semibold'
-        : 'text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)]'
-    }`;
+    `admin-nav-btn ${collapsed ? 'justify-center px-2.5' : ''} ${isActive ? 'active' : ''}`;
 
   const q = searchQuery.trim().toLowerCase();
   const matchedRoutes = NAV_ITEMS.filter((i) => !q || i.label.toLowerCase().includes(q));
@@ -96,12 +93,15 @@ export function AppShell() {
     (c) => !q || c.title.toLowerCase().includes(q) || c.code.toLowerCase().includes(q)
   );
 
+  const isDiagnostics = location.pathname.startsWith('/app/assessments');
+  const isPractice = location.pathname.startsWith('/app/practice');
+
   const renderGroupedNav = (isCollapsed: boolean, onItemClick?: () => void) => (
     <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5" aria-label="Workspace navigation">
       {(['Learn', 'Analyze', 'Account'] as const).map((group) => (
         <div key={group}>
           {!isCollapsed && (
-            <p className="px-3.5 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            <p className="px-3 mb-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#94a3b8]">
               {group}
             </p>
           )}
@@ -116,12 +116,12 @@ export function AppShell() {
                   onClick={onItemClick}
                   className={navLinkClass}
                 >
-                  <span className="inline-flex items-center gap-3 min-w-0">
+                  <span className="inline-flex items-center gap-2.5 min-w-0">
                     <Icon className="h-4 w-4 shrink-0" />
                     {!isCollapsed && <span className="truncate">{item.label}</span>}
                   </span>
                   {!isCollapsed && item.to === '/app/mastery' && gapCount > 0 && (
-                    <span className="rounded-full bg-[var(--status-attention-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--status-attention-text)] tabular-nums">
+                    <span className="rounded-full bg-[#D97706]/25 border border-[#F59E0B]/40 px-2 py-0.5 text-[10px] font-bold text-[#FCD34D] tabular-nums">
                       {gapCount}
                     </span>
                   )}
@@ -135,22 +135,22 @@ export function AppShell() {
   );
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] flex">
-      {/* Desktop Sidebar */}
+    <div className="min-h-screen grid-paper text-[var(--text-primary)] flex">
+      {/* Desktop Obsidian Sidebar (SehatStock Workspace Shell) */}
       <aside
-        className={`hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-all duration-200 ${
+        className={`admin-sidebar hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 transition-all duration-200 z-30 ${
           collapsed ? 'lg:w-20' : 'lg:w-64'
         }`}
       >
-        <div className="flex h-16 items-center justify-between px-4 border-b border-[var(--border-subtle)]">
+        <div className="flex h-[58px] items-center justify-between px-4 border-b border-white/10">
           <Link to="/" className="focus:outline-none">
-            <SamajhaiLogo variant={collapsed ? 'icon' : 'horizontal'} size="md" />
+            <SamajhaiLogo variant={collapsed ? 'icon' : 'horizontal'} tone="dark-bg" size="md" />
           </Link>
           <button
             type="button"
             onClick={() => setCollapsed((c) => !c)}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)] cursor-pointer"
+            className="rounded-lg p-1.5 text-[#94a3b8] hover:bg-white/10 hover:text-white cursor-pointer transition-colors"
           >
             {collapsed ? (
               <PanelLeftOpen className="h-4 w-4" />
@@ -162,13 +162,20 @@ export function AppShell() {
 
         {renderGroupedNav(collapsed)}
 
-        <div className="border-t border-[var(--border-subtle)] p-3 space-y-2.5">
+        <div className="border-t border-white/10 p-3 space-y-2.5">
           {!collapsed && (
-            <div className="rounded-xl bg-[var(--bg-surface-subtle)] px-3 py-2.5">
-              <p className="text-xs font-semibold text-[var(--text-primary)] truncate">
-                {user?.full_name}
+            <div className="saas-plan-box">
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span className="text-xs font-bold text-white truncate">
+                  {user?.full_name || 'Samajhai Learner'}
+                </span>
+                <span className="rounded-full bg-[#27C6B4]/20 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#5EEAD4]">
+                  Active
+                </span>
+              </div>
+              <p className="text-[11px] text-[#94a3b8] truncate">
+                {user?.academic_level || 'Undergraduate'} · {user?.coach_style || 'socratic'}
               </p>
-              <p className="text-[11px] text-[var(--text-muted)] truncate">{user?.academic_level}</p>
             </div>
           )}
           <button
@@ -177,7 +184,7 @@ export function AppShell() {
             title="Sign out"
             className={`flex w-full items-center ${
               collapsed ? 'justify-center' : ''
-            } gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)] cursor-pointer transition-colors`}
+            } gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-[#cbd5e1] hover:bg-white/10 hover:text-white cursor-pointer transition-colors`}
           >
             <LogOut className="h-4 w-4 shrink-0" />
             {!collapsed && <span>Sign out</span>}
@@ -189,27 +196,27 @@ export function AppShell() {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="fixed inset-0 bg-black/40 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/50 backdrop-blur-[1px]"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="fixed inset-y-0 left-0 w-72 bg-[var(--bg-surface)] border-r border-[var(--border-subtle)] flex flex-col z-10">
-            <div className="flex h-16 items-center justify-between px-5 border-b border-[var(--border-subtle)]">
-              <SamajhaiLogo size="md" />
+          <aside className="admin-sidebar fixed inset-y-0 left-0 w-72 flex flex-col z-10">
+            <div className="flex h-[58px] items-center justify-between px-5 border-b border-white/10">
+              <SamajhaiLogo tone="dark-bg" size="md" />
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation"
-                className="rounded-lg p-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                className="rounded-lg p-1.5 text-[#94a3b8] hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
             {renderGroupedNav(false, () => setMobileOpen(false))}
-            <div className="border-t border-[var(--border-subtle)] p-4">
+            <div className="border-t border-white/10 p-4">
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-surface-subtle)]"
+                className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-[#cbd5e1] hover:bg-white/10 hover:text-white"
               >
                 <LogOut className="h-4 w-4" />
                 <span>Sign out</span>
@@ -225,24 +232,48 @@ export function AppShell() {
           collapsed ? 'lg:pl-20' : 'lg:pl-64'
         }`}
       >
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-sm px-4 sm:px-6 lg:px-8 gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="saas-topbar">
+          <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden rounded-lg border border-[var(--border-subtle)] p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              className="lg:hidden rounded-lg border border-[var(--border-subtle)] p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             >
               <Menu className="h-5 w-5" />
             </button>
+
+            <div className="saas-mode-switch hidden md:inline-flex" role="group" aria-label="Workspace mode switcher">
+              <Link
+                to="/app/dashboard"
+                className={`saas-mode-btn ${!isDiagnostics && !isPractice ? 'active' : ''}`}
+              >
+                <LayoutDashboard className="h-3.5 w-3.5" />
+                Workspace
+              </Link>
+              <Link
+                to="/app/assessments"
+                className={`saas-mode-btn ${isDiagnostics ? 'active' : ''}`}
+              >
+                <ClipboardCheck className="h-3.5 w-3.5" />
+                Assessments
+              </Link>
+              <Link
+                to="/app/practice"
+                className={`saas-mode-btn ${isPractice ? 'active' : ''}`}
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                AI Coach
+              </Link>
+            </div>
+
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs text-[var(--text-muted)] hover:border-[var(--brand-primary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               <Search className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Quick jump to page or course...</span>
-              <span className="sm:hidden">Search</span>
+              <span className="hidden sm:inline">Quick jump...</span>
               <kbd className="hidden md:inline-block rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10px] font-mono">
                 Ctrl K
               </kbd>
@@ -250,10 +281,11 @@ export function AppShell() {
           </div>
 
           <div className="flex items-center gap-2.5">
-            <Link
-              to="/app/assessments"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-[var(--brand-primary)] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--brand-primary-hover)]"
-            >
+            <span className="saas-shift-pill hidden xl:inline-flex">
+              <span className="saas-shift-dot" />
+              Coach Active · {gapCount} {gapCount === 1 ? 'gap' : 'gaps'} tracked
+            </span>
+            <Link to="/app/assessments" className="saas-btn primary hidden sm:inline-flex">
               <ClipboardCheck className="h-3.5 w-3.5" />
               Diagnostic Check
             </Link>
