@@ -99,7 +99,8 @@ export function CoursesPage() {
   return (
     <PageTransition className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+        <div className="margin-line">
+          <p className="eyebrow-s">Curriculum Setup</p>
           <h1 className="font-heading text-2xl font-extrabold sm:text-3xl">Course Management</h1>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
             Organize your university subjects, upload lecture PDFs, and track topic mastery per course.
@@ -110,7 +111,7 @@ export function CoursesPage() {
             type="button"
             onClick={handleLoadSample}
             disabled={saving}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold hover:bg-[var(--bg-surface-subtle)] cursor-pointer"
+            className="saas-btn"
           >
             <Compass className="h-3.5 w-3.5 text-[var(--brand-accent)]" />
             Load Sample Course
@@ -121,7 +122,7 @@ export function CoursesPage() {
               resetForm();
               setShowForm(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--brand-primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--brand-primary-hover)] cursor-pointer"
+            className="saas-btn primary"
           >
             <Plus className="h-4 w-4" />
             New Course
@@ -136,10 +137,7 @@ export function CoursesPage() {
       )}
 
       {showForm && (
-        <form
-          onSubmit={handleSubmit}
-          className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-md)] space-y-4"
-        >
+        <form onSubmit={handleSubmit} className="panel-card-ink p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-heading text-lg font-bold">
               {editingId ? 'Edit Course' : 'Create New Course'}
@@ -163,7 +161,7 @@ export function CoursesPage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., Operating Systems & Concurrency"
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm"
+                className="mini-input"
                 required
               />
             </div>
@@ -176,7 +174,7 @@ export function CoursesPage() {
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 placeholder="CS-301"
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm"
+                className="mini-input"
               />
             </div>
           </div>
@@ -189,7 +187,7 @@ export function CoursesPage() {
                 type="text"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm"
+                className="mini-input"
               />
             </div>
             <div className="sm:col-span-2">
@@ -201,23 +199,15 @@ export function CoursesPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Key chapters, exam scope, or textbook notes"
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm"
+                className="mini-input"
               />
             </div>
           </div>
           <div className="flex justify-end gap-2.5">
-            <button
-              type="button"
-              onClick={resetForm}
-              className="rounded-xl border border-[var(--border-subtle)] px-4 py-2 text-xs font-semibold cursor-pointer"
-            >
+            <button type="button" onClick={resetForm} className="saas-btn">
               Cancel
             </button>
-            <button
-              type="submit"
-              disabled={saving}
-              className="rounded-xl bg-[var(--brand-primary)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--brand-primary-hover)] disabled:opacity-60 cursor-pointer"
-            >
+            <button type="submit" disabled={saving} className="saas-btn primary">
               {saving ? 'Saving...' : editingId ? 'Update Course' : 'Create Course'}
             </button>
           </div>
@@ -230,7 +220,7 @@ export function CoursesPage() {
           <SkeletonBlock className="h-44" />
         </div>
       ) : courses.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] p-12 text-center space-y-3">
+        <div className="panel-card border-dashed p-12 text-center space-y-3">
           <BookOpen className="mx-auto h-8 w-8 text-[var(--brand-primary)]" />
           <h2 className="font-heading text-lg font-bold">No courses yet</h2>
           <p className="text-sm text-[var(--text-secondary)] max-w-md mx-auto">
@@ -239,19 +229,19 @@ export function CoursesPage() {
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
-          {courses.map((course) => (
+          {courses.map((course, idx) => (
             <div
               key={course.id}
-              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-sm)] flex flex-col justify-between gap-5"
+              className={`kpi-card ${idx % 2 === 0 ? 'k-indigo' : 'k-teal'} p-6 flex flex-col justify-between gap-5`}
             >
               <div className="space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-[var(--brand-primary-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--brand-primary)]">
+                    <span className="editorial-badge bg-[var(--brand-primary-soft)] text-[var(--brand-primary)]">
                       {course.code || course.subject}
                     </span>
                     {course.is_sample && (
-                      <span className="rounded-full bg-[var(--brand-accent-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--brand-accent-text)]">
+                      <span className="editorial-badge bg-[var(--brand-accent-soft)] text-[var(--brand-accent-text)]">
                         Sample
                       </span>
                     )}
@@ -282,7 +272,7 @@ export function CoursesPage() {
               </div>
 
               <div className="space-y-3 border-t border-[var(--border-subtle)] pt-4">
-                <div className="flex items-center justify-between text-xs text-[var(--text-muted)] tabular-nums">
+                <div className="flex items-center justify-between font-mono text-[11px] font-semibold text-[var(--text-muted)] tabular-nums">
                   <span>{course.document_count} PDF(s)</span>
                   <span>{course.topic_count} topics mapped</span>
                   <span>
@@ -292,21 +282,21 @@ export function CoursesPage() {
                 <div className="flex flex-wrap gap-2">
                   <Link
                     to={`/app/uploads?courseId=${course.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs font-semibold hover:bg-[var(--bg-surface-subtle)]"
+                    className="saas-btn text-xs"
                   >
                     <FileUp className="h-3.5 w-3.5" />
                     Upload PDF
                   </Link>
                   <Link
                     to={`/app/topic-map?courseId=${course.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs font-semibold hover:bg-[var(--bg-surface-subtle)]"
+                    className="saas-btn text-xs"
                   >
                     <Network className="h-3.5 w-3.5" />
                     Topic Map
                   </Link>
                   <Link
                     to={`/app/assessments?courseId=${course.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--brand-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--brand-primary-hover)]"
+                    className="saas-btn primary text-xs"
                   >
                     Assessments
                   </Link>
