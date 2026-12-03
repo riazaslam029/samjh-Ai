@@ -83,7 +83,8 @@ export function PracticePage() {
   return (
     <PageTransition className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+        <div className="margin-line">
+          <p className="eyebrow-s">Bilingual Socratic Studio</p>
           <h1 className="font-heading text-2xl font-extrabold sm:text-3xl">
             Targeted Practice &amp; AI Coach
           </h1>
@@ -96,7 +97,7 @@ export function PracticePage() {
             aria-label="Select topic to practice"
             value={selectedTopicId ?? ''}
             onChange={(e) => setSelectedTopicId(Number(e.target.value))}
-            className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-medium max-w-sm"
+            className="mini-input !w-auto min-w-[220px] max-w-sm"
           >
             {topics.map((t) => (
               <option key={t.id} value={t.id}>
@@ -125,10 +126,10 @@ export function PracticePage() {
           {/* Grounded Explanation + Socratic Follow-up */}
           <div className="lg:col-span-7 space-y-6">
             {explanation ? (
-              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-sm)] space-y-4">
+              <div className="panel-card-ink p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
                   <div>
-                    <span className="text-xs font-semibold text-[var(--brand-primary)]">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--brand-primary)]">
                       {explanation.source_page_ref || 'Course Notes'} ·{' '}
                       {explanation.ai_mode === 'gemini' ? 'Gemini Coach' : 'Source-Grounded Mode'}
                     </span>
@@ -137,7 +138,7 @@ export function PracticePage() {
                   <button
                     type="button"
                     onClick={() => setIncludeUrdu((prev) => !prev)}
-                    className="rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-semibold cursor-pointer"
+                    className="saas-btn text-xs"
                   >
                     {includeUrdu ? 'Urdu Bridge: On' : 'Urdu Bridge: Off'}
                   </button>
