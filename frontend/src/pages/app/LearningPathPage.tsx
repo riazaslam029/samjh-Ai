@@ -48,7 +48,8 @@ export function LearningPathPage() {
   return (
     <PageTransition className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+        <div className="margin-line">
+          <p className="eyebrow-s">Priority Study Queue</p>
           <h1 className="font-heading text-2xl font-extrabold sm:text-3xl">
             Personalized Learning Paths
           </h1>
@@ -56,10 +57,7 @@ export function LearningPathPage() {
             Prioritized around your weakest concepts and prerequisite gaps. Completion reflects your explicit progress.
           </p>
         </div>
-        <Link
-          to="/app/assessments"
-          className="self-start rounded-xl bg-[var(--brand-primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--brand-primary-hover)]"
-        >
+        <Link to="/app/assessments" className="saas-btn primary self-start">
           Retest to Recalibrate
         </Link>
       </div>
@@ -83,7 +81,7 @@ export function LearningPathPage() {
             return (
               <div
                 key={path.id}
-                className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-sm)] space-y-5"
+                className="panel-card-ink p-6 space-y-5"
               >
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div>
