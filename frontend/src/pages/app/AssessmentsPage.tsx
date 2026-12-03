@@ -119,7 +119,8 @@ export function AssessmentsPage() {
   return (
     <PageTransition className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+        <div className="margin-line">
+          <p className="eyebrow-s">Server-Evaluated Checks</p>
           <h1 className="font-heading text-2xl font-extrabold sm:text-3xl">
             Diagnostic &amp; Mastery Assessments
           </h1>
@@ -132,7 +133,7 @@ export function AssessmentsPage() {
             aria-label="Select course for assessment"
             value={selectedCourseId ?? ''}
             onChange={(e) => setSelectedCourseId(Number(e.target.value))}
-            className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-medium"
+            className="mini-input !w-auto min-w-[220px]"
           >
             {courses.map((c) => (
               <option key={c.id} value={c.id}>
@@ -164,7 +165,7 @@ export function AssessmentsPage() {
       ) : attemptResult ? (
         /* Results & Retest Comparison */
         <div className="space-y-6">
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-md)]">
+          <div className="panel-card-ink p-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[var(--brand-accent-text)]">
