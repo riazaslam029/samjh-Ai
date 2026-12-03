@@ -136,12 +136,12 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
       type="button"
       onClick={toggleTheme}
       aria-label={`Switch to ${resolvedTheme === 'light' ? 'dark' : 'light'} mode`}
-      className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
+      className="theme-toggle-pill"
     >
       {resolvedTheme === 'light' ? (
-        <Moon className="h-4 w-4 text-[var(--brand-primary)]" />
+        <Moon className="h-3.5 w-3.5 text-[var(--brand-primary)]" />
       ) : (
-        <Sun className="h-4 w-4 text-[var(--brand-accent)]" />
+        <Sun className="h-3.5 w-3.5 text-[var(--brand-accent)]" />
       )}
       {!compact && <span>{resolvedTheme === 'light' ? 'Dark' : 'Light'}</span>}
     </button>
