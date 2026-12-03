@@ -32,22 +32,20 @@ export function MasteryPage() {
   return (
     <PageTransition className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+        <div className="margin-line">
+          <p className="eyebrow-s">Evidence Threshold Engine</p>
           <h1 className="font-heading text-2xl font-extrabold sm:text-3xl">Knowledge Mastery</h1>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
             Transparent, deterministic topic classification calculated from your actual assessment attempts.
           </p>
         </div>
-        <Link
-          to="/app/assessments"
-          className="self-start rounded-xl bg-[var(--brand-primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--brand-primary-hover)]"
-        >
+        <Link to="/app/assessments" className="saas-btn primary self-start">
           Run Diagnostic Check
         </Link>
       </div>
 
       {/* Methodology Note */}
-      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 flex items-start gap-3">
+      <div className="panel-card p-4 flex items-start gap-3">
         <Info className="h-4 w-4 text-[var(--brand-primary)] mt-0.5 shrink-0" />
         <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
           <strong className="text-[var(--text-primary)]">Product Scoring Rules:</strong> Strong
@@ -96,7 +94,15 @@ export function MasteryPage() {
           {filtered.map((item) => (
             <div
               key={item.id}
-              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)] space-y-3"
+              className={`kpi-card ${
+                item.mastery_level === 'strong'
+                  ? 'k-teal'
+                  : item.mastery_level === 'developing'
+                    ? 'k-indigo'
+                    : item.mastery_level === 'needs_attention'
+                      ? 'k-amber'
+                      : 'k-violet'
+              } p-5 space-y-3`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
