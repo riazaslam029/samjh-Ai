@@ -157,10 +157,10 @@ export function UrduConceptBlock({
 }) {
   if (!text) return null;
   return (
-    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+    <div className="panel-card border-l-4 border-l-[var(--brand-accent)] bg-[var(--bg-surface-subtle)] p-4">
       <div className="mb-1.5 flex items-center justify-between text-xs font-semibold text-[var(--brand-accent-text)]">
         <span>{title}</span>
-        <span className="rounded-full bg-[var(--brand-accent-soft)] px-2 py-0.5 text-[11px]">
+        <span className="editorial-badge bg-[var(--brand-accent-soft)] text-[var(--brand-accent-text)]">
           Samajh Bridge
         </span>
       </div>
