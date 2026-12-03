@@ -96,7 +96,8 @@ export function UploadsPage() {
   return (
     <PageTransition className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+        <div className="margin-line">
+          <p className="eyebrow-s">Ingestion Pipeline</p>
           <h1 className="font-heading text-2xl font-extrabold sm:text-3xl">Document Uploads</h1>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
             Upload lecture slides or textbook PDFs. PyMuPDF extracts page-level text to ground topics and assessments.
@@ -107,7 +108,7 @@ export function UploadsPage() {
             aria-label="Select course"
             value={selectedCourseId ?? ''}
             onChange={(e) => setSelectedCourseId(Number(e.target.value))}
-            className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-medium"
+            className="mini-input !w-auto min-w-[220px]"
           >
             {courses.map((c) => (
               <option key={c.id} value={c.id}>
@@ -146,7 +147,7 @@ export function UploadsPage() {
         </div>
       ) : (
         <>
-          <label className="block rounded-2xl border-2 border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] p-8 text-center transition-colors hover:border-[var(--brand-primary)] cursor-pointer">
+          <label className="panel-card-ink block border-dashed p-8 text-center transition-colors hover:border-[var(--brand-primary)] cursor-pointer">
             <input
               type="file"
               accept="application/pdf,.pdf"
@@ -174,7 +175,7 @@ export function UploadsPage() {
                 documents.map((doc) => (
                   <div
                     key={doc.id}
-                    className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-2.5"
+                    className="panel-card p-4 space-y-2.5"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-start gap-2.5 min-w-0">
