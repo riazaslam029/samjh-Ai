@@ -84,7 +84,8 @@ export function TopicMapPage() {
   return (
     <PageTransition className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+        <div className="margin-line">
+          <p className="eyebrow-s">Concept Architecture</p>
           <h1 className="font-heading text-2xl font-extrabold sm:text-3xl">Interactive Topic Map</h1>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
             Prerequisite dependency graph + Course → Chapter → Topic → Subtopic → Learning Objectives.
@@ -95,7 +96,7 @@ export function TopicMapPage() {
             aria-label="Course for topic map"
             value={selectedCourseId ?? ''}
             onChange={(e) => setSelectedCourseId(Number(e.target.value))}
-            className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-medium"
+            className="mini-input !w-auto min-w-[220px]"
           >
             {courses.map((c) => (
               <option key={c.id} value={c.id}>
@@ -151,7 +152,7 @@ export function TopicMapPage() {
         <>
           {/* Interactive SVG Prerequisite Dependency Graph */}
           {graphLayout.visible.length > 0 && (
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)]">
+            <div className="panel-card-ink p-5">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3 mb-3">
                 <div>
                   <h2 className="font-heading text-base font-bold">Prerequisite Dependency Graph</h2>
