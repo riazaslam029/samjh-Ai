@@ -77,21 +77,24 @@ export function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] flex flex-col lg:flex-row">
+    <div className="min-h-screen grid-paper flex flex-col lg:flex-row">
       {/* Left Brand Panel */}
-      <div className="hidden lg:flex lg:w-[46%] flex-col justify-between bg-[#111827] p-12 text-[#F7F8FC]">
+      <div className="hidden lg:flex lg:w-[46%] flex-col justify-between bg-gradient-to-b from-[#111827] via-[#171f36] to-[#1e264d] p-12 text-[#F7F8FC] border-r border-white/10">
         <div className="flex items-center justify-between">
           <Link to="/">
             <SamajhaiLogo tone="dark-bg" size="lg" animated />
           </Link>
+          <span className="editorial-badge border border-white/20 bg-white/10 text-[#27C6B4]">
+            Live Neon + FastAPI
+          </span>
         </div>
 
         <div className="space-y-6 max-w-md">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#27C6B4]">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#27C6B4]">
             Your Personal AI Learning Coach
           </p>
-          <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[#F7F8FC] leading-[1.12]">
-            Don&apos;t Just Learn. Understand.
+          <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[#F7F8FC] leading-[1.1]">
+            Don&apos;t Just Learn. <span className="text-[#927BFF]">Understand.</span>
           </h1>
           <p className="text-sm text-[#CBD5E1] leading-relaxed">
             Upload your real lecture PDFs, measure conceptual accuracy topic-by-topic, and close
@@ -131,8 +134,16 @@ export function AuthPage() {
         </div>
 
         <PageTransition className="mx-auto w-full max-w-md py-10">
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 sm:p-8 shadow-[var(--shadow-md)]">
-            <div className="flex rounded-xl bg-[var(--bg-surface-subtle)] p-1 mb-6">
+          <div className="panel-card-ink p-7 sm:p-8">
+            <div className="flex items-center justify-between mb-4">
+              <span className="editorial-badge bg-[var(--brand-primary-soft)] text-[var(--brand-primary)]">
+                Student Workspace Access
+              </span>
+              <span className="font-mono text-[11px] font-semibold text-[var(--text-muted)]">
+                v1.0
+              </span>
+            </div>
+            <div className="flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-1 mb-6">
               <button
                 type="button"
                 onClick={() => {
@@ -271,7 +282,7 @@ export function AuthPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-primary-hover)] disabled:opacity-60 cursor-pointer"
+                className="w-full hero-cta-primary justify-center !py-3 !rounded-xl"
               >
                 {submitting
                   ? 'Please wait...'
@@ -284,7 +295,7 @@ export function AuthPage() {
 
             <div className="my-5 flex items-center gap-3 text-xs text-[var(--text-muted)]">
               <div className="h-px flex-1 bg-[var(--border-subtle)]" />
-              <span>or explore immediately</span>
+              <span className="font-mono text-[11px] uppercase">or explore immediately</span>
               <div className="h-px flex-1 bg-[var(--border-subtle)]" />
             </div>
 
@@ -292,7 +303,7 @@ export function AuthPage() {
               type="button"
               onClick={handleDemoLogin}
               disabled={submitting}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-subtle)] cursor-pointer disabled:opacity-60"
+              className="w-full hero-cta-secondary justify-center !py-2.5 !rounded-xl !text-xs"
             >
               <Compass className="h-4 w-4 text-[var(--brand-accent)]" />
               Enter Labeled Demo Student Account (Sample Course Included)
