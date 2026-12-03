@@ -15,11 +15,11 @@ const PALETTE = [
 
 export function BrandSystemPage() {
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      <header className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
-            <ArrowLeft className="h-4 w-4" />
+    <div className="min-h-screen grid-paper text-[var(--text-primary)]">
+      <header className="saas-topbar">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between">
+          <Link to="/" className="saas-btn text-xs">
+            <ArrowLeft className="h-3.5 w-3.5" />
             Back to Samajhai
           </Link>
           <SamajhaiLogo size="md" />
@@ -28,7 +28,8 @@ export function BrandSystemPage() {
       </header>
 
       <PageTransition className="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-12">
-        <div className="max-w-2xl space-y-3">
+        <div className="margin-line max-w-2xl space-y-2">
+          <p className="eyebrow-s">Visual Language &amp; Tokens</p>
           <h1 className="font-heading text-4xl font-extrabold tracking-tight">
             Samajhai Brand Identity System
           </h1>
