@@ -52,7 +52,8 @@ export function AnalyticsPage() {
 
   return (
     <PageTransition className="space-y-6">
-      <div>
+      <div className="margin-line">
+        <p className="eyebrow-s">Growth &amp; Retention Telemetry</p>
         <h1 className="font-heading text-2xl font-extrabold sm:text-3xl">Progress Analytics</h1>
         <p className="mt-1 text-sm text-[var(--text-secondary)]">
           Evidence-based assessment trajectory and topic distribution across your courses. Note that
@@ -61,7 +62,7 @@ export function AnalyticsPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-sm)]">
+        <div className="kpi-card k-indigo p-6">
           <h2 className="font-heading text-lg font-bold mb-4">Attempt Accuracy Over Time</h2>
           {timelineData.length > 0 ? (
             <div className="h-64 w-full">
@@ -88,7 +89,7 @@ export function AnalyticsPage() {
           )}
         </div>
 
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-sm)]">
+        <div className="kpi-card k-teal p-6">
           <h2 className="font-heading text-lg font-bold mb-4">Topic Mastery Distribution</h2>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -104,7 +105,7 @@ export function AnalyticsPage() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+      <div className="panel-card p-6">
         <h2 className="font-heading text-lg font-bold mb-4">Verified Learning Log</h2>
         {overview && overview.recent_events.length > 0 ? (
           <div className="space-y-2.5">
